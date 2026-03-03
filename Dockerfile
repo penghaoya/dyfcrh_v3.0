@@ -38,7 +38,16 @@ COPY Fuse_MultiSat_Wind /opt/Fuse_MultiSat_Wind
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh && \
-    mkdir -p /tmp/Fuse_MultiSat_Wind/XML
+    mkdir -p \
+        /tmp/Fuse_MultiSat_Wind/XML \
+        /opt/python-3.10.13/bin \
+        /DPS/code \
+        /DPS/data \
+        /DPS/output \
+        /mnt/data2/DPS/WorkDir/EXE && \
+    ln -sf /usr/local/bin/python /opt/python-3.10.13/bin/python && \
+    ln -sf /opt/Fuse_MultiSat_Wind /DPS/code/Fuse_MultiSat_Wind && \
+    ln -sf /opt/Fuse_MultiSat_Wind /mnt/data2/DPS/WorkDir/EXE/Fuse_MultiSat_Wind
 
 ENV PYTHONPATH="/usr/lib/python3/dist-packages:/opt/Fuse_MultiSat_Wind:/opt/Fuse_MultiSat_Wind/SWD2DVar"
 
