@@ -11,14 +11,7 @@ on:
       - ".dockerignore"
       - "Dockerfile"
       - "docker-entrypoint.sh"
-      - "ICE/**"
-      - "MCS/**"
-      - "STORM/**"
-      - "UNSTABLE/**"
-      - "fjdb/**"
-      - "jcdy/**"
-      - "jctw/**"
-      - "lightning/**"
+      - "Fuse_MultiSat_Wind/**"
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE_NAME: meteo-algorithm-runtime
+  IMAGE_NAME: dyfcrh
 
 permissions:
   contents: read
